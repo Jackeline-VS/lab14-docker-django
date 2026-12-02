@@ -1,0 +1,25 @@
+# Entornos y cachés de Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Control de versiones y editor
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Secretos y datos locales
+.env
+db.sqlite3
+staticfiles/
+
+# Documentación y archivos de Docker que no necesita la imagen
+README.md
+docs/
+Dockerfile
+docker-compose.yml
+.dockerignore

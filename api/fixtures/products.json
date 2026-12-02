@@ -1,0 +1,57 @@
+[
+  {
+    "model": "api.product",
+    "pk": 1,
+    "fields": {
+      "nombre": "Laptop Lenovo IdeaPad 3",
+      "precio": "2499.90",
+      "stock": 12,
+      "categoria": "Computo",
+      "creado": "2026-12-02T13:00:00-05:00"
+    }
+  },
+  {
+    "model": "api.product",
+    "pk": 2,
+    "fields": {
+      "nombre": "Mouse Logitech M185",
+      "precio": "59.90",
+      "stock": 40,
+      "categoria": "Accesorios",
+      "creado": "2026-12-02T13:00:00-05:00"
+    }
+  },
+  {
+    "model": "api.product",
+    "pk": 3,
+    "fields": {
+      "nombre": "Monitor Samsung 24\"",
+      "precio": "649.00",
+      "stock": 8,
+      "categoria": "Monitores",
+      "creado": "2026-12-02T13:00:00-05:00"
+    }
+  },
+  {
+    "model": "api.product",
+    "pk": 4,
+    "fields": {
+      "nombre": "Teclado Redragon Kumara",
+      "precio": "189.00",
+      "stock": 20,
+      "categoria": "Accesorios",
+      "creado": "2026-12-02T13:00:00-05:00"
+    }
+  },
+  {
+    "model": "api.product",
+    "pk": 5,
+    "fields": {
+      "nombre": "Disco SSD Kingston 480GB",
+      "precio": "149.90",
+      "stock": 25,
+      "categoria": "Almacenamiento",
+      "creado": "2026-12-02T13:00:00-05:00"
+    }
+  }
+]

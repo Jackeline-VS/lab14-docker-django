@@ -1,0 +1,20 @@
+# Secretos
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Base de datos local
+db.sqlite3
+
+# Estáticos generados
+staticfiles/
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

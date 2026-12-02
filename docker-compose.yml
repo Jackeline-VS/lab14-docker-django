@@ -1,0 +1,44 @@
+# Orquestación local: servicio web (Django + gunicorn) y db (PostgreSQL 15).
+# Las credenciales NO están aquí: se leen de .env (ver .env.example).
+
+services:
+  db:
+    image: postgres:15-alpine
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # datos persistentes
+    networks:
+      - backend
+    # Sin "ports": la base de datos NO se expone al host, solo a la red interna.
+    healthcheck:
+      # IA: web arrancaba antes de que Postgres aceptara conexiones → Solución manual:
+      # healthcheck con pg_isready + depends_on con condition: service_healthy.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DB_HOST: db          # nombre del servicio = hostname dentro de la red
+      DB_PORT: "5432"
+    # IA: "--scale web=2" fallaba con "8000:8000" (puerto del host ocupado) → Solución manual:
+    # se usa un rango de puertos del host; cada réplica toma uno (8000 y 8001).
+    ports:
+      - "8000-8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgdata:
