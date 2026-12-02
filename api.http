@@ -1,0 +1,45 @@
+### Pruebas de la API product_service (extensión REST Client de VS Code)
+@base = http://localhost:8000
+
+### 1. Health check (réplica 1)
+GET {{base}}/health/
+
+### 2. Health check (réplica 2, tras --scale web=2)
+GET http://localhost:8001/health/
+
+### 3. Listar productos
+GET {{base}}/api/products/
+Accept: application/json
+
+### 4. Crear producto
+POST {{base}}/api/products/
+Content-Type: application/json
+
+{
+  "nombre": "Webcam Logitech C920",
+  "precio": "289.90",
+  "stock": 10,
+  "categoria": "Accesorios"
+}
+
+### 5. Ver un producto
+GET {{base}}/api/products/1/
+
+### 6. Actualizar stock (PATCH)
+PATCH {{base}}/api/products/1/
+Content-Type: application/json
+
+{
+  "stock": 15
+}
+
+### 7. Validación: precio inválido (debe responder 400)
+POST {{base}}/api/products/
+Content-Type: application/json
+
+{
+  "nombre": "Producto inválido",
+  "precio": "0",
+  "stock": 1,
+  "categoria": "Pruebas"
+}

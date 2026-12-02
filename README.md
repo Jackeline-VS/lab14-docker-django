@@ -74,6 +74,10 @@ python manage.py runserver
 
 Si no existe `POSTGRES_DB` en el entorno, se usa SQLite. Esto es solo para desarrollo, nunca para producción.
 
+## Pruebas de la API
+
+El archivo `api.http` contiene las peticiones de prueba. Se ejecutan con la extensión **REST Client** de VS Code (botón *Send Request*) y también pueden importarse en Postman.
+
 ## Endpoints
 
 | Método | Ruta | Descripción |
@@ -98,13 +102,14 @@ Ejemplo de cuerpo para POST:
 3. **Usuario no-root (`app`).** El contenedor no se ejecuta con privilegios de administrador.
 4. **Caché de capas.** `requirements.txt` se copia antes que el código, de modo que cambiar el código no reinstala dependencias. Se usa `pip --no-cache-dir`.
 5. **`.dockerignore`** excluye `venv/`, `__pycache__/`, `.git/`, `.env` y `db.sqlite3`.
-6. **gunicorn** con 2 workers como servidor WSGI. `runserver` no se usa en el contenedor. `--graceful-timeout 30` permite un apagado ordenado.
+6. **gunicorn** con 2 workers `gthread` (2 hilos cada uno) como servidor WSGI. `runserver` no se usa en el contenedor. `--graceful-timeout 30` permite un apagado ordenado.
 7. **Variables de entorno.** Las credenciales están en `.env` (no se versiona) y `.env.example` sirve de plantilla. El YAML no contiene contraseñas.
 8. **La BD no expone puertos al host.** Solo es accesible desde la red interna `backend` con el host `db`.
 9. **Volumen `pgdata`.** Los datos persisten aunque se eliminen los contenedores.
 10. **Health checks.** `/health/` ejecuta `SELECT 1` en la BD. `HEALTHCHECK` (Dockerfile) usa Python porque la imagen slim no trae curl. `pg_isready` en `db` hace que `web` espere a que la BD esté lista (`depends_on: condition: service_healthy`).
 11. **Rango de puertos `8000-8001:8000`**, para poder escalar `web` a 2 réplicas sin conflicto de puertos.
 12. **Logs a stdout**, que se consultan con `docker compose logs`.
+13. **WhiteNoise** sirve los archivos estáticos (CSS/JS de DRF) en producción; `collectstatic` se ejecuta durante el build.
 
 ## Problemas encontrados y soluciones
 
@@ -114,3 +119,6 @@ Ejemplo de cuerpo para POST:
 | `web` fallaba al iniciar porque Postgres aún no aceptaba conexiones | Healthcheck `pg_isready` + `depends_on` con `service_healthy` |
 | `--scale web=2` daba "port is already allocated" | Rango de puertos del host `8000-8001:8000` |
 | `HEALTHCHECK` con curl fallaba (no existe en slim) | Comprobación con `python -c` y `urllib` |
+| `WORKER TIMEOUT` en los logs por conexiones de precarga del navegador | Workers `gthread` en gunicorn |
+| Interfaz de DRF sin estilos y 404 en `/static/` con `DEBUG=False` | WhiteNoise + `collectstatic` en el Dockerfile |
+| Docker Desktop: "WSL not installed" en Windows | `wsl --install --no-distribution` y reinicio |
