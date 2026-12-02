@@ -49,7 +49,9 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 # --graceful-timeout permite terminar las peticiones en curso al detener el contenedor.
 CMD ["gunicorn", "product_service.wsgi:application", \
      "--bind", "0.0.0.0:8000", \
-     "--workers", "2", \
+    "--workers", "2", \
+     "--worker-class", "gthread", \
+     "--threads", "2", \
      "--worker-tmp-dir", "/dev/shm", \
      "--access-logfile", "-", \
      "--error-logfile", "-", \
