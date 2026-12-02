@@ -36,6 +36,8 @@ RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
 # Código de la aplicación, propiedad del usuario no-root
 COPY --chown=app:app . .
 
+RUN python manage.py collectstatic --noinput
+
 USER app
 
 EXPOSE 8000
